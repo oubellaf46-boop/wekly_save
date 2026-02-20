@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weekly compass · fatima zahra oubella</title>
+    <!-- Font Awesome 6 (clean icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f8f2;
+            color: #1e3a2f;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* green & white palette */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid #b3d3b8;
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -12px #1e3a2f30;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #c8e0cc;
+            border-radius: 2.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 40px -18px #1e3a2f70;
+        }
+
+        button, .btn {
+            background: #1e3a2f;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        button:hover {
+            background: #143127;
+            box-shadow: 0 12px 24px #1e3a2f40;
+        }
+
+        input, select {
+            background: white;
+            border: 1px solid #c0d9c4;
+            border-radius: 3rem;
+            padding: 0.9rem 1.5rem;
+            color: #1e3a2f;
+            font-size: 1rem;
+            outline: none;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            border-color: #1e3a2f;
+            box-shadow: 0 0 0 3px #c0e0c4;
+        }
+
+        label {
+            font-weight: 500;
+            color: #235b45;
+            margin-bottom: 0.3rem;
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.8rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* welcome title */
+        .welcome-title {
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            color: #1e3a2f;
+        }
+
+        .accent-border {
+            height: 4px;
+            width: 120px;
+            background: linear-gradient(90deg, #1e3a2f, #79b084, #1e3a2f);
+            border-radius: 4px;
+            margin: 2rem 0;
+        }
+
+        .linkedin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e7f3e9;
+            padding: 0.6rem 1.5rem;
+            border-radius: 3rem;
+            color: #1e3a2f;
+            text-decoration: none;
+            font-weight: 500;
+            border: 1px solid #9fc5a4;
+            transition: 0.15s;
+        }
+
+        .linkedin-badge:hover {
+            background: #cbe5cf;
+            border-color: #1e3a2f;
+        }
+
+        /* profile header on each page after login */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffffcc;
+            backdrop-filter: blur(8px);
+            border-radius: 4rem;
+            padding: 0.7rem 1.8rem;
+            border: 1px solid #b3d3b8;
+            margin-bottom: 2rem;
+        }
+
+        .profile-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .week-tabs {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .week-tab {
+            background: white;
+            border: 1px solid #b3d3b8;
+            border-radius: 3rem;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            color: #1e3a2f;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .week-tab.active {
+            background: #1e3a2f;
+            color: white;
+            border-color: #1e3a2f;
+        }
+
+        .goal-progress {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #cfe3d1;
+        }
+
+        .goal-progress th {
+            text-align: left;
+            padding: 1rem 0.8rem;
+            background: #e1f0e4;
+            color: #1e3a2f;
+            font-weight: 600;
+        }
+
+        .goal-progress td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #d0e6d4;
+            background: white;
+        }
+
+        .money {
+            font-weight: 700;
+            color: #1e3a2f;
+        }
+
+        .save-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .tip-badge {
+            background: #e1f0e4;
+            border-radius: 2rem;
+            padding: 0.2rem 1.2rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== WELCOME SCREEN (profile at top) ===== -->
+<section id="welcomeScreen" class="screen">
+    <div class="container">
+        <!-- profile header with name / email / country (will be updated) -->
+        <div class="profile-header" id="welcomeProfileHeader">
+            <div class="profile-header-left">
+                <i class="fas fa-leaf" style="color:#1e3a2f; font-size:1.5rem;"></i>
+                <span><strong>Fatima Zahra Oubella</strong> · fatimazahra.oubella@etu.uae.ac.ma</span>
+                <span class="tip-badge"><i class="fas fa-globe"></i> <span id="headerCountry">Morocco</span></span>
+            </div>
+            <a href="https://www.linkedin.com/in/fatima-oubella-7a48443b1" target="_blank" class="linkedin-badge" style="padding:0.4rem 1.2rem;">
+                <i class="fab fa-linkedin"></i> profile
+            </a>
+        </div>
+
+        <div class="glass-panel" style="padding: 3rem 3rem 4rem;">
+            <div class="welcome-title">WEEKLY<span style="font-weight:300;">·</span>COMPASS</div>
+            <div style="font-size: 1.4rem; font-weight: 300; margin: 0.5rem 0 0.2rem; color:#2d5a46;">future · goals · green</div>
+            <div class="accent-border"></div>
+            <p style="font-size: 1.3rem; max-width: 600px; color: #1e3a2f;">Every dollar has a destination. Plan week by week, achieve month after month.</p>
+            
+            <div style="margin: 3rem 0 2rem; background: #ecf7ee; padding: 1.8rem; border-radius: 3rem;">
+                <p style="font-size: 1.2rem; font-weight: 600;">✦ created by Fatima Zahra Oubella</p>
+                <p style="color: #2d5a46; margin: 0.5rem 0;">fatimazahra.oubella@etu.uae.ac.ma</p>
+            </div>
+
+            <button id="enterSiteBtn" class="btn" style="font-size: 1.2rem; padding: 1rem 3.5rem;">
+                <i class="fas fa-arrow-right" style="margin-right: 10px;"></i>enter
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== LOGIN SCREEN (only username + password + country) ===== -->
+<section id="loginScreen" class="screen hidden">
+    <div class="container" style="max-width: 500px;">
+        <div class="glass-panel" style="padding: 3rem 2.5rem;">
+            <h2 style="font-size: 2.2rem; color:#1e3a2f;">access <span style="color:#2f7a55;">your space</span></h2>
+            <div style="width: 80px; height: 2px; background: #1e3a2f; margin: 1rem 0 2.5rem;"></div>
+
+            <div style="margin-bottom: 1.8rem;">
+                <label>username</label>
+                <input type="text" id="usernameInput" placeholder="your name" value="fatima_zahra">
+            </div>
+            <div style="margin-bottom: 1.8rem;">
+                <label>password</label>
+                <input type="password" id="passwordInput" placeholder="••••••••" value="secret">
+            </div>
+            <div style="margin-bottom: 2.2rem;">
+                <label>country</label>
+                <select id="countrySelect">
+                    <option value="Morocco" selected>Morocco</option>
+                    <option value="United States">United States</option>
+                    <option value="Canada">Canada</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="France">France</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Spain">Spain</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button id="loginBtn" style="width:100%;">sign in</button>
+            <p style="margin-top: 1.8rem; font-size:0.85rem; color:#4a6b5a;"><i class="fas fa-lock"></i> simple login — no google, no phone</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MAIN DASHBOARD (questions + weeks + tables) ===== -->
+<section id="dashboardScreen" class="screen hidden">
+    <div class="container">
+        <!-- profile header (dynamic) -->
+        <div class="profile-header" id="dashboardProfileHeader">
+            <div class="profile-header-left">
+                <i class="fas fa-leaf" style="color:#1e3a2f; font-size:1.5rem;"></i>
+                <span><strong id="headerNameDisplay">Fatima Zahra Oubella</strong> · <span id="headerEmailDisplay">fatimazahra.oubella@etu.uae.ac.ma</span></span>
+                <span class="tip-badge"><i class="fas fa-globe"></i> <span id="headerCountryDisplay">Morocco</span></span>
+            </div>
+            <a href="https://www.linkedin.com/in/fatima-oubella-7a48443b1" target="_blank" class="linkedin-badge" style="padding:0.4rem 1.2rem;">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </div>
+
+        <!-- two-column: left questions & future goal, right quick info -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+            <!-- LEFT: questions + goal -->
+            <div class="glass-card" style="padding: 2rem;">
+                <h3 style="margin-bottom: 1.5rem; color:#1e3a2f;">your profile & future goal</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <label>monthly income (USD)</label>
+                    <input type="number" id="incomeMain" value="4800" step="100">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label>marital status</label>
+                    <select id="maritalMain">
+                        <option value="single">single</option>
+                        <option value="married" selected>married</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label>student ?</label>
+                    <select id="studentMain">
+                        <option value="yes">yes</option>
+                        <option value="no" selected>no</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label>future goal (what are you saving for?)</label>
+                    <input type="text" id="futureGoalInput" placeholder="e.g. travel, house, emergency" value="travel fund">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label>club / membership (optional)</label>
+                    <input type="text" id="clubMain" placeholder="gym, library ...">
+                </div>
+                <button id="updateTablesBtn" style="width:100%;">update savings plan</button>
+            </div>
+
+            <!-- RIGHT: weekly overview + budget summary (after 4 tables) -->
+            <div class="glass-card" style="padding: 2rem;">
+                <h3 style="display: flex; gap: 0.5rem; align-items: center; color:#1e3a2f;"><i class="fas fa-piggy-bank"></i> total saved across weeks</h3>
+                <div style="height: 2px; background: #c8e0cc; width: 100%; margin: 1rem 0;"></div>
+                <div id="budgetOverview">
+                    <!-- dynamic: after 4 weeks, show budget summary -->
+                    <p style="color:#1e3a2f; font-size: 1.1rem;">weeks created: <span id="weekCount">0</span></p>
+                    <p style="font-size: 2rem; font-weight: 700;" id="totalSavedAmount">0 USD</p>
+                    <p id="goalMessageSmall" style="color: #2d5a46;">towards: <span id="futureGoalDisplay">travel fund</span></p>
+                </div>
+                <div id="fourWeekSummary" style="margin-top: 1.8rem; background:#e8f3ea; border-radius: 2rem; padding: 1.2rem; display: none;">
+                    <strong><i class="fas fa-chart-pie"></i> monthly budget snapshot</strong>
+                    <p id="monthlyBudgetText">You saved X USD this month, Y% of income.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WEEK TABS (dynamic add) -->
+        <div class="week-tabs" id="weekTabsContainer">
+            <!-- JS will insert tabs: week 1, week 2, ... -->
+        </div>
+        <button id="addWeekBtn" style="margin-bottom: 1rem; background: white; color:#1e3a2f; border:1px solid #1e3a2f;">+ new week</button>
+
+        <!-- active WEEK table -->
+        <div class="glass-card" style="padding: 2rem;" id="weekTableCard">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <h3 id="activeWeekTitle">week 1 (mon 12 – sun 18)</h3>
+                <div class="save-controls">
+                    <button id="saveWeekBtn" style="padding:0.5rem 1.5rem;"><i class="far fa-save"></i> save week</button>
+                    <button id="saveMonthBtn" style="padding:0.5rem 1.5rem; background:white; color:#1e3a2f; border:1px solid #1e3a2f;"><i class="far fa-calendar-alt"></i> save month</button>
+                </div>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="goal-progress" id="weeklyTable">
+                    <thead>
+                        <tr><th>date</th><th>suggested</th><th>my goal</th><th>status</th></tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- filled via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1.2rem; color:#1e3a2f;" id="weekProgressMessage">you are <span id="weekDistance">0 USD</span> from your weekly target.</p>
+        </div>
+
+        <!-- investment wisdom -->
+        <div class="glass-card" style="padding: 1.5rem; margin-top: 2rem; background: #ecf7ee;">
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                <span><i class="fas fa-seedling" style="color:#1e3a2f;"></i> invest don't waste</span>
+                <span><i class="fas fa-chart-line"></i> reinvest 30% of side income</span>
+                <span><i class="fas fa-coins"></i> compound > impulse</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        // ---------- global state ----------
+        let currentUser = {
+            username: 'fatima_zahra',
+            country: 'Morocco'
+        };
+        let weeks = [];               // array of { id, startDate, endDate, rows: [{date, suggested, goal, status}] }
+        let activeWeekId = 0;
+        let futureGoal = 'travel fund';
+        let monthlyIncome = 4800;
+        let marital = 'married';
+        let student = 'no';
+
+        // ---------- screen elements ----------
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboardScreen = document.getElementById('dashboardScreen');
+
+        // welcome → login
+        document.getElementById('enterSiteBtn').addEventListener('click', ()=>{
+            welcomeScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+        });
+
+        // login action (only username/password/country)
+        document.getElementById('loginBtn').addEventListener('click', ()=>{
+            const username = document.getElementById('usernameInput').value.trim() || 'fatima_zahra';
+            const country = document.getElementById('countrySelect').value;
+            currentUser.username = username;
+            currentUser.country = country;
+
+            // update headers
+            document.getElementById('headerNameDisplay').innerText = username;
+            document.getElementById('headerCountryDisplay').innerText = country;
+            document.getElementById('headerEmailDisplay').innerText = 'fatimazahra.oubella@etu.uae.ac.ma'; // fixed email
+
+            loginScreen.classList.add('hidden');
+            dashboardScreen.classList.remove('hidden');
+
+            // initialise first week if none
+            if (weeks.length === 0) {
+                addNewWeek();
+            } else {
+                renderWeekTabs();
+                loadWeekTable(activeWeekId);
+            }
+            updateBudgetOverview();
+        });
+
+        // ---------- helper: generate week dates (example: from Monday to Sunday) ----------
+        function getDefaultWeekDates(weekIndex) {
+            // just a readable example: week 1 = Mar 10 - Mar 16, week2 = Mar 17 - Mar 23 ...
+            const baseDay = 10 + (weekIndex-1)*7;
+            return { start: `Mar ${baseDay}`, end: `Mar ${baseDay+6}` };
+        }
+
+        // add new week
+        function addNewWeek() {
+            const newId = weeks.length + 1;
+            const { start, end } = getDefaultWeekDates(newId);
+            // generate rows (7 days)
+            let rows = [];
+            const dailySuggested = Math.round((monthlyIncome * 0.12) / 30); // base
+            for (let i = 1; i <= 7; i++) {
+                let dayDate = `${start.slice(0,3)} ${parseInt(start.split(' ')[1]) + i -1}`;
+                if (i === 1) dayDate = start;
+                else if (i === 7) dayDate = end;
+                else dayDate = `day ${i}`; 
+                let status = (newId === 1 && i <= 2) ? 'saved' : (i === 3 ? 'pending' : 'upcoming');
+                rows.push({
+                    date: dayDate,
+                    suggested: dailySuggested,
+                    goal: dailySuggested + (i % 3 === 0 ? 5 : 0),
+                    status: status
+                });
+            }
+            weeks.push({
+                id: newId,
+                startDate: start,
+                endDate: end,
+                rows: rows
+            });
+            activeWeekId = newId;
+            renderWeekTabs();
+            loadWeekTable(activeWeekId);
+            updateBudgetOverview();
+        }
+
+        // render tabs
+        function renderWeekTabs() {
+            const container = document.getElementById('weekTabsContainer');
+            container.innerHTML = '';
+            weeks.forEach(w => {
+                const tab = document.createElement('span');
+                tab.className = `week-tab ${w.id === activeWeekId ? 'active' : ''}`;
+                tab.innerText = `week ${w.id} (${w.startDate} – ${w.endDate})`;
+                tab.dataset.weekId = w.id;
+                tab.addEventListener('click', (e)=>{
+                    activeWeekId = parseInt(e.target.dataset.weekId);
+                    renderWeekTabs();
+                    loadWeekTable(activeWeekId);
+                });
+                container.appendChild(tab);
+            });
+        }
+
+        // load week table
+        function loadWeekTable(weekId) {
+            const week = weeks.find(w => w.id === weekId);
+            if (!week) return;
+            document.getElementById('activeWeekTitle').innerText = `week ${week.id} (${week.startDate} – ${week.endDate})`;
+            const tbody = document.getElementById('tableBody');
+            let html = '';
+            let totalGoal = 0, totalSuggested = 0;
+            week.rows.forEach((r, idx) => {
+                totalSuggested += r.suggested;
+                totalGoal += r.goal;
+                let statusDisplay = r.status;
+                if (idx === 0) statusDisplay = '✓ saved'; // mock first day saved for demo
+                html += `<tr>
+                    <td>${r.date}</td>
+                    <td class="money">${r.suggested} USD</td>
+                    <td><input type="number" value="${r.goal}" class="goal-input" data-week="${weekId}" data-row="${idx}" style="width:90px; border-radius:2rem; border:1px solid #b3d3b8; padding:0.3rem 0.8rem;"></td>
+                    <td>${statusDisplay}</td>
+                </tr>`;
+            });
+            tbody.innerHTML = html;
+
+            // attach input listeners
+            document.querySelectorAll('.goal-input').forEach(inp => {
+                inp.addEventListener('change', function(e) {
+                    const wId = parseInt(this.dataset.week);
+                    const rIdx = parseInt(this.dataset.row);
+                    const newVal = parseFloat(this.value) || 0;
+                    const weekObj = weeks.find(w => w.id === wId);
+                    if (weekObj && weekObj.rows[rIdx]) {
+                        weekObj.rows[rIdx].goal = newVal;
+                    }
+                    updateBudgetOverview();
+                    updateWeekMessage(weekId);
+                });
+            });
+
+            // update message
+            updateWeekMessage(weekId);
+        }
+
+        function updateWeekMessage(weekId) {
+            const week = weeks.find(w => w.id === weekId);
+            if (!week) return;
+            let totalSuggested = week.rows.reduce((acc, r) => acc + r.suggested, 0);
+            let totalGoal = week.rows.reduce((acc, r) => acc + r.goal, 0);
+            let diff = totalSuggested - totalGoal;
+            if (diff < 0) diff = 0;
+            document.getElementById('weekDistance').innerText = diff + ' USD';
+        }
+
+        // update total saved across weeks (budget)
+        function updateBudgetOverview() {
+            let totalSaved = 0;
+            weeks.forEach(w => {
+                w.rows.forEach(r => { if (r.status.includes('saved')) totalSaved += r.goal; });
+            });
+            document.getElementById('weekCount').innerText = weeks.length;
+            document.getElementById('totalSavedAmount').innerText = totalSaved + ' USD';
+            const goalInput = document.getElementById('futureGoalInput').value;
+            futureGoal = goalInput || 'travel fund';
+            document.getElementById('futureGoalDisplay').innerText = futureGoal;
+
+            // if 4 or more weeks, show monthly budget
+            if (weeks.length >= 4) {
+                let monthTotal = 0;
+                weeks.slice(0,4).forEach(w => w.rows.forEach(r => monthTotal += r.goal));
+                let percent = ((monthTotal / (monthlyIncome||1)) * 100).toFixed(1);
+                document.getElementById('monthlyBudgetText').innerText = `You saved ${monthTotal} USD this month, ${percent}% of income.`;
+                document.getElementById('fourWeekSummary').style.display = 'block';
+            } else {
+                document.getElementById('fourWeekSummary').style.display = 'none';
+            }
+        }
+
+        // add week button
+        document.getElementById('addWeekBtn').addEventListener('click', ()=>{
+            addNewWeek();
+        });
+
+        // update tables based on questions
+        document.getElementById('updateTablesBtn').addEventListener('click', ()=>{
+            monthlyIncome = parseFloat(document.getElementById('incomeMain').value) || 4800;
+            marital = document.getElementById('maritalMain').value;
+            student = document.getElementById('studentMain').value;
+            futureGoal = document.getElementById('futureGoalInput').value || 'goal';
+            // recalc suggested for each row (simple)
+            let baseRate = 0.12;
+            if (student === 'yes') baseRate = 0.07;
+            if (marital === 'married') baseRate = 0.12;
+            let dailySuggested = Math.round((monthlyIncome * baseRate) / 30);
+            weeks.forEach(w => {
+                w.rows.forEach((r, idx) => {
+                    r.suggested = dailySuggested;
+                    if (r.status === 'saved') r.goal = dailySuggested; // keep some relation
+                });
+            });
+            if (activeWeekId) loadWeekTable(activeWeekId);
+            updateBudgetOverview();
+        });
+
+        // save week (mock)
+        document.getElementById('saveWeekBtn').addEventListener('click', ()=>{
+            alert('week saved locally (demo)');
+        });
+        document.getElementById('saveMonthBtn').addEventListener('click', ()=>{
+            alert('monthly table saved (demo)');
+        });
+
+        // initial set
+        window.addNewWeek = addNewWeek; // debug
+    })();
+</script>
+</body>
+</html>
